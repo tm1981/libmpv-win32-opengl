@@ -31,14 +31,15 @@ elseif(COMPILER_TOOLCHAIN STREQUAL "clang")
     endif()
 endif()
 
-# Both Windows mpv targets render GPU frames directly into D3D11 textures.
+# TMIPTV: keep the D3D11 render API and also build the OpenGL one (with the
+# ANGLE EGL headers), which media_kit_video's ANGLE output on Windows uses.
 set(mpv_render_options
     -Dd3d11=enabled
     -Dd3d-hwaccel=enabled
     -Dshaderc=enabled
     -Dspirv-cross=enabled
-    -Dgl=disabled
-    -Degl-angle=disabled
+    -Dgl=enabled
+    -Degl-angle=enabled
     -Degl-angle-lib=disabled
     -Degl-angle-win32=disabled
     -Dvulkan=disabled

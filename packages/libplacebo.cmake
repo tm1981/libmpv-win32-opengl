@@ -1,4 +1,5 @@
 get_property(src_fast_float TARGET fast_float PROPERTY _EP_SOURCE_DIR)
+get_property(src_glad TARGET glad PROPERTY _EP_SOURCE_DIR)
 ExternalProject_Add(libplacebo
     DEPENDS
         vulkan
@@ -7,6 +8,7 @@ ExternalProject_Add(libplacebo
         lcms2
         fast_float
         xxhash
+        glad
     GIT_REPOSITORY https://github.com/haasn/libplacebo.git
     SOURCE_DIR ${SOURCE_LOCATION}
     GIT_CLONE_FLAGS "--filter=tree:0"
@@ -15,13 +17,16 @@ ExternalProject_Add(libplacebo
     CONFIGURE_COMMAND ""
     COMMAND bash -c "rm -rf <SOURCE_DIR>/3rdparty/fast_float"
     COMMAND bash -c "ln -s ${src_fast_float} <SOURCE_DIR>/3rdparty/fast_float"
+    COMMAND bash -c "rm -rf <SOURCE_DIR>/3rdparty/glad"
+    COMMAND bash -c "ln -s ${src_glad} <SOURCE_DIR>/3rdparty/glad"
     COMMAND ${EXEC} CONF=1 meson setup <BINARY_DIR> <SOURCE_DIR>
         --prefix=${MINGW_INSTALL_PREFIX}
         --libdir=${MINGW_INSTALL_PREFIX}/lib
         --cross-file=${MESON_CROSS}
         --default-library=static
         -Dd3d11=enabled
-        -Dopengl=disabled
+        # TMIPTV: mpv's OpenGL render API (media_kit_video on Windows) needs it.
+        -Dopengl=enabled
         # FFmpeg checks pl_vulkan_create when --enable-libplacebo is set.
         -Dvulkan=enabled
         -Ddebug=true

@@ -73,6 +73,8 @@ list(APPEND ep
     glslang
     vulkan-header
     vulkan
+    glad
+    angle-headers
     libsdl2
     openal-soft
     libopenmpt
