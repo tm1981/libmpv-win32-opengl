@@ -11,7 +11,6 @@ ExternalProject_Add(mpv
         libiconv
         libjpeg
         libpng
-        luajit
         rubberband
         uchardet
         openal-soft
