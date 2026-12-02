@@ -22,6 +22,8 @@ ExternalProject_Add(ngtcp2
         -DBUILD_TESTING=OFF
         # Libraries go last on the link line (GNU ld resolves in order).
         "-DCMAKE_C_STANDARD_LIBRARIES='-lbrotlienc -lbrotlidec -lbrotlicommon -lzstd -lz -lcrypt32 -lws2_32'"
+        # ...and in CMake's feature checks (try_compile) too.
+        -DCMAKE_TRY_COMPILE_PLATFORM_VARIABLES=CMAKE_C_STANDARD_LIBRARIES
     BUILD_COMMAND ${EXEC} ninja -C <BINARY_DIR>
     INSTALL_COMMAND ${EXEC} ${CMAKE_COMMAND} --install <BINARY_DIR>
     LOG_DOWNLOAD 1 LOG_UPDATE 1 LOG_CONFIGURE 1 LOG_BUILD 1 LOG_INSTALL 1
