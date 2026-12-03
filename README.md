@@ -32,11 +32,11 @@ builds may suit you better.
 
 ## Download
 
-Get the archive from [Releases](https://github.com/tm1981/tmiptv-libmpv-win32/releases).
+Get the archive from [Releases](https://github.com/tm1981/libmpv-win32-opengl/releases).
 
 | Release | mpv | FFmpeg | Archive | MD5 | SHA-256 |
 | --- | --- | --- | --- | --- | --- |
-| [`20261202`](https://github.com/tm1981/tmiptv-libmpv-win32/releases/tag/20261202) | v0.42.0 (`b0841e8c4d`) | n9.1 | `mpv-dev-x86_64-20261202-git-b0841e8c4d.7z` | `c8b471e90c41cf583e1ef549048c2b9e` | `30b2349d16744a4bba3eb62b911b1168ee4b6b81a87da07904471a1c4ac463be` |
+| [`20261202`](https://github.com/tm1981/libmpv-win32-opengl/releases/tag/20261202) | v0.42.0 (`b0841e8c4d`) | n9.1 | `mpv-dev-x86_64-20261202-git-b0841e8c4d.7z` | `c8b471e90c41cf583e1ef549048c2b9e` | `30b2349d16744a4bba3eb62b911b1168ee4b6b81a87da07904471a1c4ac463be` |
 
 Each release also carries `source-revisions.txt`, the exact upstream commit of
 every dependency.
@@ -58,7 +58,7 @@ To use this build, vendor that package (for example under
 
 ```cmake
 set(LIBMPV "mpv-dev-x86_64-20261202-git-b0841e8c4d.7z")
-set(LIBMPV_URL "https://github.com/tm1981/tmiptv-libmpv-win32/releases/download/20261202/${LIBMPV}")
+set(LIBMPV_URL "https://github.com/tm1981/libmpv-win32-opengl/releases/download/20261202/${LIBMPV}")
 set(LIBMPV_MD5 "c8b471e90c41cf583e1ef549048c2b9e")
 ```
 
@@ -116,8 +116,8 @@ about 3 GB of disk.
    is much slower) and configure:
 
    ```sh
-   git clone https://github.com/tm1981/tmiptv-libmpv-win32.git
-   cd tmiptv-libmpv-win32
+   git clone https://github.com/tm1981/libmpv-win32-opengl.git
+   cd libmpv-win32-opengl
    cmake -DTARGET_ARCH=x86_64-w64-mingw32 -DCOMPILER_TOOLCHAIN=gcc -G Ninja -B build_x86_64
    ```
 
