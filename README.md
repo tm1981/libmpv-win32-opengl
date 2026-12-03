@@ -1,4 +1,4 @@
-# tmiptv-libmpv-win32
+# libmpv-win32 (OpenGL, LGPL)
 
 LGPL `libmpv` for Windows x86_64 with the **OpenGL render API**, built for
 [`media_kit`](https://github.com/media-kit/media-kit) apps on Flutter Windows.
@@ -7,8 +7,7 @@ It is a fork of media-kit's
 [`libmpv-win32-video-cmake`](https://github.com/media-kit/libmpv-win32-video-cmake),
 which itself follows shinchiro's
 [`mpv-winbuild-cmake`](https://github.com/shinchiro/mpv-winbuild-cmake). The
-`tmiptv` branch (the default) holds the changes; the `master` history comes
-from upstream.
+default branch holds the changes; the `master` history comes from upstream.
 
 ## Why this build exists
 
@@ -86,7 +85,7 @@ See `packages/mpv.cmake` and `packages/ffmpeg.cmake` for the full option lists.
 
 ## Changes from media-kit's recipe
 
-On the `tmiptv` branch, on top of media-kit's mpv 0.42.0 / FFmpeg 9.1 update:
+On the default branch, on top of media-kit's mpv 0.42.0 / FFmpeg 9.1 update:
 
 - Build the OpenGL render API too, for `media_kit_video`'s ANGLE output.
 - Fix the mingw-w64 GCC build: link ngtcp2's and curl's extra libraries last
@@ -117,7 +116,7 @@ about 3 GB of disk.
    is much slower) and configure:
 
    ```sh
-   git clone -b tmiptv https://github.com/tm1981/tmiptv-libmpv-win32.git
+   git clone https://github.com/tm1981/tmiptv-libmpv-win32.git
    cd tmiptv-libmpv-win32
    cmake -DTARGET_ARCH=x86_64-w64-mingw32 -DCOMPILER_TOOLCHAIN=gcc -G Ninja -B build_x86_64
    ```
@@ -152,7 +151,7 @@ above.
 v3 adds to the GPL v3, whose text is in [`COPYING.GPLv3`](COPYING.GPLv3).
 
 It covers the released libmpv binaries and this repository's own changes on
-the `tmiptv` branch. As built, mpv is LGPL-2.1-or-later (`-Dgpl=false`) and
+the default branch. As built, mpv is LGPL-2.1-or-later (`-Dgpl=false`) and
 FFmpeg is LGPL-3.0-or-later (`--enable-version3`), so the combined library is
 distributed under LGPL-3.0-or-later. Ship `libmpv-2.dll` as a separate,
 replaceable DLL and follow the LGPL's terms for distribution, including access

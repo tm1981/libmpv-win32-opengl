@@ -37,7 +37,7 @@ elseif(COMPILER_TOOLCHAIN STREQUAL "clang")
     endif()
 endif()
 
-# TMIPTV: keep the D3D11 render API and also build the OpenGL one (with the
+# Keep the D3D11 render API and also build the OpenGL one (with the
 # ANGLE EGL headers), which media_kit_video's ANGLE output on Windows uses.
 set(mpv_render_options
     -Dd3d11=enabled
