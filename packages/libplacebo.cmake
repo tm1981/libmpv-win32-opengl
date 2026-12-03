@@ -25,7 +25,7 @@ ExternalProject_Add(libplacebo
         --cross-file=${MESON_CROSS}
         --default-library=static
         -Dd3d11=enabled
-        # TMIPTV: mpv's OpenGL render API (media_kit_video on Windows) needs it.
+        # mpv's OpenGL render API (media_kit_video on Windows) needs it.
         -Dopengl=enabled
         # FFmpeg checks pl_vulkan_create when --enable-libplacebo is set.
         -Dvulkan=enabled
