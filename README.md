@@ -148,15 +148,21 @@ above.
 
 ## Licence
 
-The libmpv binaries are LGPL: mpv under LGPL-2.1-or-later (`-Dgpl=false`) and
-FFmpeg under LGPL-3.0-or-later. Ship `libmpv-2.dll` as a separate, replaceable
-DLL and follow the LGPL's terms for distribution, including access to the
-corresponding source (this repository plus `source-revisions.txt`). The bundled
-libraries carry their own licences.
+[`LICENSE`](LICENSE) is the GNU Lesser General Public License v3.0. The LGPL
+v3 adds to the GPL v3, whose text is in [`COPYING.GPLv3`](COPYING.GPLv3).
 
-The build scripts come from
+It covers the released libmpv binaries and this repository's own changes on
+the `tmiptv` branch. As built, mpv is LGPL-2.1-or-later (`-Dgpl=false`) and
+FFmpeg is LGPL-3.0-or-later (`--enable-version3`), so the combined library is
+distributed under LGPL-3.0-or-later. Ship `libmpv-2.dll` as a separate,
+replaceable DLL and follow the LGPL's terms for distribution, including access
+to the corresponding source (this repository plus `source-revisions.txt`). The
+libraries linked into it keep their own licences.
+
+The build system comes from
 [`mpv-winbuild-cmake`](https://github.com/shinchiro/mpv-winbuild-cmake) and
-media-kit's fork and remain under their terms.
+media-kit's fork, which state no licence. Their files are not relicensed by
+this repository and remain under their authors' terms.
 
 ## Credits
 
